@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { background: transparent; margin: 0; font-family: sans-serif; }
+  #modMenu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.9);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+  #modMenu.open { display: flex; }
+  h1 { color: #ffeb3b; font-size: 32px; margin-bottom: 16px; }
+  .modRow {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 320px; padding: 14px 18px; margin: 6px 0;
+    background: rgba(255,255,255,0.08); border-radius: 10px;
+    cursor: pointer;
+  }
+  .modRow:active { background: rgba(255,255,255,0.18); }
+  .label { color: #eee; font-size: 18px; }
+  .sw {
+    width: 48px; height: 26px; border-radius: 13px;
+    background: #555; position: relative; transition: background 0.3s;
+  }
+  .sw.on { background: #4caf50; }
+  .sw .knob {
+    position: absolute; top: 3px; left: 3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; transition: left 0.3s;
+  }
+  .sw.on .knob { left: 25px; }
+  .crazy { background: #e91e63; color: #fff; font-size: 11px;
+           padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  #closeBtn {
+    margin-top: 18px; padding: 10px 36px;
+    background: #ffeb3b; color: #111; border: none;
+    border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="modMenu">
+  <h1>⚡ MOD MENU ⚡</h1>
+  <div class="modRow" onclick="toggle('autoShoot')">
+    <span class="label">🎯 Auto-Shoot (Basketball)</span>
+    <div class="sw" id="sw_autoShoot"><div class="knob"></div></div>
+  </div>
+  <div class="modRow" onclick="toggle('infiniteReps')">
+    <span class="label">♾️ Infinite Reps</span>
+    <div class="sw" id="sw_infiniteReps"><div class="knob"></div></div>
+  </div>
+  <div class="modRow" onclick="toggle('slowMo')">
+    <span class="label">🐌 Slow Motion</span>
+    <div class="sw" id="sw_slowMo"><div class="knob"></div></div>
+  </div>
+  <div class="modRow" onclick="toggle('megaBall')">
+    <span class="label">🏈 Mega Ball<span class="crazy">CRAZY</span></span>
+    <div class="sw" id="sw_megaBall"><div class="knob"></div></div>
+  </div>
+  <button id="closeBtn" onclick="closeMenu()">CLOSE</button>
+</div>
+<script>
+const mods = { autoShoot:false, infiniteReps:false, slowMo:false, megaBall:false };
+function toggle(id) {
+  mods[id] = !mods[id];
+  document.getElementById('sw_'+id).classList.toggle('on', mods[id]);
+  // UI toggle only: no game integration is implemented in this APK.
+}
+function closeMenu() {
+  document.getElementById('modMenu').classList.remove('open');
+}
+// Called from native when Y is pressed
+window.onVRControllerY = function() {
+  document.getElementById('modMenu').classList.toggle('open');
+};
+</script>
+</body>
+</html>
